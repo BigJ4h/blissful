@@ -1,6 +1,6 @@
 /* ============================================================
    BLISSFUL — Footer Component
-   Palette: #f5f5f5 bg, #212529 text, #C9A84C gold
+   Palette: #f5f5f5 bg, #212529 text, #212529 gold
    Design: Clean light footer with subtle gold accents
    ============================================================ */
 
@@ -20,7 +20,7 @@ export default function Footer() {
             <p className="font-body text-[#212529]/40 text-sm leading-relaxed max-w-xs">
               Premium streetwear born from faith and craft. Every piece is a statement. Every drop is an event.
             </p>
-            <p className="font-condensed text-[#C9A84C] text-xs tracking-[0.3em] mt-4 uppercase">
+            <p className="font-condensed text-[#212529] text-xs tracking-[0.3em] mt-4 uppercase">
               Matthew 19:26
             </p>
 
@@ -52,7 +52,7 @@ export default function Footer() {
                 <li key={item}>
                   <a
                     href="#products"
-                    className="font-body text-[#212529]/40 text-sm hover:text-[#C9A84C] transition-colors duration-200"
+                    className="font-body text-[#212529]/40 text-sm hover:text-[#212529] transition-colors duration-200"
                     onClick={(e) => {
                       e.preventDefault();
                       const el = document.getElementById('products');
@@ -74,7 +74,7 @@ export default function Footer() {
             <ul className="space-y-3">
               {['Contact Us', 'Sizing Guide', 'Shipping & Returns', 'FAQ', 'Privacy Policy'].map((item) => (
                 <li key={item}>
-                  <button className="font-body text-[#212529]/40 text-sm hover:text-[#C9A84C] transition-colors duration-200 text-left">
+                  <button className="font-body text-[#212529]/40 text-sm hover:text-[#212529] transition-colors duration-200 text-left">
                     {item}
                   </button>
                 </li>
@@ -85,14 +85,14 @@ export default function Footer() {
       </div>
 
       {/* Thin gold divider */}
-      <div className="h-px bg-[#C9A84C]/20" />
+      <div className="h-px bg-[#212529]/20" />
 
       {/* Bottom bar */}
       <div className="container py-5 flex flex-col md:flex-row items-center justify-between gap-3">
         <p className="font-body text-[#212529]/25 text-xs">
           © 2026 Blissful. All rights reserved.
         </p>
-        <p className="font-condensed text-[#C9A84C]/50 text-xs tracking-[0.2em] uppercase">
+        <p className="font-condensed text-[#212529]/50 text-xs tracking-[0.2em] uppercase">
           With God, all things are possible.
         </p>
       </div>

@@ -1,6 +1,6 @@
 /* ============================================================
    BLISSFUL — Product Card Component
-   Palette: #f5f5f5 bg, #212529 text, #C9A84C gold
+   Palette: #f5f5f5 bg, #212529 text, #212529 gold
    Design: Premium minimal — real photography, calm hover, no gimmicks
    ============================================================ */
 
@@ -67,7 +67,7 @@ export default function ProductCard({ product, onAddToCart, onToggleWishlist, is
         <Heart
           size={13}
           strokeWidth={1.5}
-          className={`transition-all duration-300 ${isWishlisted ? 'fill-[#C9A84C] text-[#C9A84C]' : 'text-[#212529]/40 group-hover:text-[#212529]/70'}`}
+          className={`transition-all duration-300 ${isWishlisted ? 'fill-[#212529] text-[#212529]' : 'text-[#212529]/40 group-hover:text-[#212529]/70'}`}
         />
       </button>
 
@@ -89,7 +89,7 @@ export default function ProductCard({ product, onAddToCart, onToggleWishlist, is
         {/* Name & Price */}
         <div className="flex items-baseline justify-between mb-3">
           <h3 className="font-condensed font-bold text-[#212529] text-sm leading-tight tracking-wide uppercase">{product.name}</h3>
-          <p className="font-condensed text-[#C9A84C] font-bold text-base tracking-wide ml-2 shrink-0">${product.price}</p>
+          <p className="font-condensed text-[#212529] font-bold text-base tracking-wide ml-2 shrink-0">${product.price}</p>
         </div>
 
         {/* Color swatches */}
@@ -102,7 +102,7 @@ export default function ProductCard({ product, onAddToCart, onToggleWishlist, is
                 className="relative w-4 h-4 rounded-full transition-all duration-200 hover:scale-110"
                 style={{
                   background: color.hex,
-                  border: selectedColor === color.name ? '2px solid #C9A84C' : '1px solid #ccc',
+                  border: selectedColor === color.name ? '2px solid #212529' : '1px solid #ccc',
                   transform: selectedColor === color.name ? 'scale(1.15)' : undefined,
                 }}
                 title={color.name}
@@ -130,7 +130,7 @@ export default function ProductCard({ product, onAddToCart, onToggleWishlist, is
         {/* Add to bag */}
         <button
           onClick={handleAddToCart}
-          className="w-full py-2.5 bg-[#212529] text-[#f5f5f5] font-condensed font-bold text-xs tracking-[0.2em] uppercase transition-all duration-300 hover:bg-[#C9A84C] hover:text-[#212529] active:scale-[0.98]"
+          className="w-full py-2.5 bg-[#212529] text-[#f5f5f5] font-condensed font-bold text-xs tracking-[0.2em] uppercase transition-all duration-300 hover:bg-[#212529] hover:text-[#212529] active:scale-[0.98]"
         >
           ADD TO BAG
         </button>
@@ -138,7 +138,7 @@ export default function ProductCard({ product, onAddToCart, onToggleWishlist, is
         {/* Sizing chart toggle */}
         <button
           onClick={() => setShowSizing(!showSizing)}
-          className="flex items-center gap-1.5 mt-2.5 text-[#212529]/30 hover:text-[#C9A84C] transition-colors duration-200 text-[10px] font-condensed tracking-widest uppercase"
+          className="flex items-center gap-1.5 mt-2.5 text-[#212529]/30 hover:text-[#212529] transition-colors duration-200 text-[10px] font-condensed tracking-widest uppercase"
         >
           <Ruler size={10} />
           {showSizing ? 'HIDE SIZING' : 'SIZING CHART'}
@@ -149,7 +149,7 @@ export default function ProductCard({ product, onAddToCart, onToggleWishlist, is
           <div className="mt-3 pt-3 border-t border-[#e0e0e0]">
             <table className="w-full text-[10px] font-condensed text-[#212529]/50">
               <thead>
-                <tr className="text-[#C9A84C]">
+                <tr className="text-[#212529]">
                   <th className="text-left pb-1.5 font-semibold tracking-widest">SIZE</th>
                   <th className="text-left pb-1.5 font-semibold tracking-widest">WAIST</th>
                   <th className="text-left pb-1.5 font-semibold tracking-widest">HIP</th>

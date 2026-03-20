@@ -1,6 +1,6 @@
 /* ============================================================
    BLISSFUL — Home Page
-   Palette: #f5f5f5 primary bg, #212529 accent/text, #C9A84C gold
+   Palette: #f5f5f5 primary bg, #212529 accent/text, #212529 gold
    Sections: Navbar → Hero → Trust Bar → Featured → Products
              → Cinematic Feature → Quality Detail → Drop → Footer
    ============================================================ */
@@ -177,15 +177,15 @@ export default function Home() {
             {/* Right: Product info */}
             <div className="reveal" style={{ transitionDelay: '120ms' }}>
               <div className="flex items-center gap-3 mb-5">
-                <div className="w-8 h-px bg-[#C9A84C]" />
-                <span className="font-condensed text-[#C9A84C] uppercase" style={{ fontSize: '11px', letterSpacing: '0.45em' }}>Featured Drop</span>
+                <div className="w-8 h-px bg-[#212529]" />
+                <span className="font-condensed text-[#212529] uppercase" style={{ fontSize: '11px', letterSpacing: '0.45em' }}>Featured Drop</span>
               </div>
               <h2
                 className="font-condensed font-black text-[#212529] uppercase leading-none mb-2"
                 style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', letterSpacing: '0.05em' }}
               >
                 "Peekaboo"<br />
-                <span style={{ color: '#C9A84C' }}>Jeans</span>
+                <span style={{ color: '#212529' }}>Jeans</span>
               </h2>
               <p className="font-condensed text-[#212529]/50 font-bold mb-6" style={{ fontSize: '1.5rem' }}>$50</p>
               <p className="font-body text-[#212529]/50 text-sm leading-relaxed mb-8 max-w-sm">
@@ -212,7 +212,7 @@ export default function Home() {
                   const el = document.getElementById('products');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="px-8 py-3.5 bg-[#212529] text-[#f5f5f5] font-condensed font-bold uppercase transition-all duration-300 hover:bg-[#C9A84C] hover:text-[#212529] active:scale-[0.98]"
+                className="px-8 py-3.5 bg-[#212529] text-[#f5f5f5] font-condensed font-bold uppercase transition-all duration-300 hover:bg-[#212529] hover:text-[#212529] active:scale-[0.98]"
                 style={{ fontSize: '12px', letterSpacing: '0.28em' }}
               >
                 SHOP NOW
@@ -234,8 +234,8 @@ export default function Home() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
             <div>
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-6 h-px bg-[#C9A84C]" />
-                <span className="font-condensed text-[#C9A84C] uppercase" style={{ fontSize: '11px', letterSpacing: '0.45em' }}>
+                <div className="w-6 h-px bg-[#212529]" />
+                <span className="font-condensed text-[#212529] uppercase" style={{ fontSize: '11px', letterSpacing: '0.45em' }}>
                   Current Drop
                 </span>
               </div>
@@ -318,7 +318,7 @@ export default function Home() {
         />
         <div className="absolute inset-0 flex flex-col items-start justify-center pl-8 md:pl-16 lg:pl-24">
           <div className="reveal">
-            <span className="font-condensed text-[#C9A84C] uppercase block mb-4" style={{ fontSize: '11px', letterSpacing: '0.5em' }}>
+            <span className="font-condensed text-[#212529] uppercase block mb-4" style={{ fontSize: '11px', letterSpacing: '0.5em' }}>
               SS26 — Blissful
             </span>
             <h2
@@ -327,7 +327,7 @@ export default function Home() {
             >
               BUILT<br />DIFFERENT
             </h2>
-            <div className="w-16 h-px bg-[#C9A84C] my-6" />
+            <div className="w-16 h-px bg-[#212529] my-6" />
             <p className="font-body text-[#212529]/60 max-w-xs" style={{ fontSize: '13px', lineHeight: 1.7 }}>
               Premium fit. Every detail matters.<br />
               Crafted for those who demand more.
@@ -354,8 +354,8 @@ export default function Home() {
             {/* Right: Quality details */}
             <div className="reveal order-1 md:order-2" style={{ transitionDelay: '100ms' }}>
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-6 h-px bg-[#C9A84C]" />
-                <span className="font-condensed text-[#C9A84C] uppercase" style={{ fontSize: '11px', letterSpacing: '0.45em' }}>
+                <div className="w-6 h-px bg-[#212529]" />
+                <span className="font-condensed text-[#212529] uppercase" style={{ fontSize: '11px', letterSpacing: '0.45em' }}>
                   The Craft
                 </span>
               </div>
@@ -364,7 +364,7 @@ export default function Home() {
                 style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)', letterSpacing: '0.06em' }}
               >
                 Every Detail.<br />
-                <span style={{ color: '#C9A84C' }}>Intentional.</span>
+                <span style={{ color: '#212529' }}>Intentional.</span>
               </h2>
 
               <div className="space-y-4">
@@ -375,7 +375,7 @@ export default function Home() {
                   { title: 'Durable Stitching', desc: 'Chain-stitch construction, reinforced at every stress point' },
                 ].map((item, i) => (
                   <div key={i} className="flex gap-4 items-start">
-                    <div className="w-1 h-1 rounded-full bg-[#C9A84C] mt-2 shrink-0" />
+                    <div className="w-1 h-1 rounded-full bg-[#212529] mt-2 shrink-0" />
                     <div>
                       <span className="font-condensed text-[#212529] font-bold block" style={{ fontSize: '13px', letterSpacing: '0.1em' }}>
                         {item.title}
@@ -403,8 +403,8 @@ export default function Home() {
         <div className="container">
           <div className="max-w-3xl reveal">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-6 h-px bg-[#C9A84C]" />
-              <span className="font-condensed text-[#C9A84C] uppercase" style={{ fontSize: '11px', letterSpacing: '0.45em' }}>
+              <div className="w-6 h-px bg-[#212529]" />
+              <span className="font-condensed text-[#212529] uppercase" style={{ fontSize: '11px', letterSpacing: '0.45em' }}>
                 The Brand
               </span>
             </div>
@@ -413,7 +413,7 @@ export default function Home() {
               style={{ fontSize: 'clamp(2.5rem, 8vw, 6rem)', letterSpacing: '0.05em' }}
             >
               Crafted for the<br />
-              <span style={{ color: '#C9A84C' }}>exceptional.</span>
+              <span style={{ color: '#212529' }}>exceptional.</span>
             </h2>
             <p className="font-body text-[#212529]/50 leading-relaxed max-w-xl" style={{ fontSize: '14px' }}>
               Blissful is more than a brand — it's a declaration. Every stitch, every silhouette, every drop is designed with intention. We don't follow trends. We set the standard.

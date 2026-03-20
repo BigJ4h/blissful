@@ -1,6 +1,6 @@
 /* ============================================================
    BLISSFUL — Navbar Component
-   Palette: #f5f5f5 bg, #212529 text, #C9A84C gold
+   Palette: #f5f5f5 bg, #212529 text, #212529 gold
    Design: Clean editorial nav — transparent on hero, solid on scroll
    ============================================================ */
 
@@ -49,7 +49,7 @@ export default function Navbar({ cartCount, wishlistCount, onOpenCart, onFilterC
           {/* Logo */}
           <a
             href="#"
-            className="font-condensed font-black text-2xl tracking-[0.15em] text-[#212529] hover:text-[#C9A84C] transition-colors duration-300 uppercase"
+            className="font-condensed font-black text-2xl tracking-[0.15em] text-[#212529] hover:text-[#212529] transition-colors duration-300 uppercase"
             onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
           >
             BLISSFUL
@@ -67,7 +67,7 @@ export default function Navbar({ cartCount, wishlistCount, onOpenCart, onFilterC
                 }}
                 className={`nav-link text-sm ${
                   activeFilter === link.value
-                    ? 'text-[#C9A84C]'
+                    ? 'text-[#212529]'
                     : 'text-[#212529]/70'
                 }`}
               >
@@ -100,7 +100,7 @@ export default function Navbar({ cartCount, wishlistCount, onOpenCart, onFilterC
             >
               <Heart size={18} strokeWidth={1.5} />
               {wishlistCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#C9A84C] text-[#212529] text-[9px] font-bold flex items-center justify-center font-condensed">
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#212529] text-[#212529] text-[9px] font-bold flex items-center justify-center font-condensed">
                   {wishlistCount}
                 </span>
               )}
@@ -179,7 +179,7 @@ export default function Navbar({ cartCount, wishlistCount, onOpenCart, onFilterC
                   }, 300);
                 }}
                 className={`nav-link text-left text-lg ${
-                  activeFilter === link.value ? 'text-[#C9A84C]' : 'text-[#212529]'
+                  activeFilter === link.value ? 'text-[#212529]' : 'text-[#212529]'
                 }`}
               >
                 {link.label}
@@ -209,7 +209,7 @@ export default function Navbar({ cartCount, wishlistCount, onOpenCart, onFilterC
           </div>
 
           <div className="mt-auto p-6 border-t border-[#e8e8e8]">
-            <p className="font-condensed text-[#C9A84C] text-sm tracking-widest">Matthew 19:26</p>
+            <p className="font-condensed text-[#212529] text-sm tracking-widest">Matthew 19:26</p>
           </div>
         </div>
       </div>

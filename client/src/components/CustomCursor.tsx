@@ -32,12 +32,12 @@ export default function CustomCursor() {
 
     const onMouseEnterLink = () => {
       cursor.classList.add('scale-150');
-      follower.classList.add('scale-150', 'border-[#C9A84C]', 'opacity-80');
+      follower.classList.add('scale-150', 'border-[#212529]', 'opacity-80');
     };
 
     const onMouseLeaveLink = () => {
       cursor.classList.remove('scale-150');
-      follower.classList.remove('scale-150', 'border-[#C9A84C]', 'opacity-80');
+      follower.classList.remove('scale-150', 'border-[#212529]', 'opacity-80');
     };
 
     const onMouseDown = () => {
@@ -88,7 +88,7 @@ export default function CustomCursor() {
       {/* Main cursor dot */}
       <div
         ref={cursorRef}
-        className="fixed top-0 left-0 w-2 h-2 rounded-full bg-[#C9A84C] pointer-events-none z-[99999] transition-transform duration-100 mix-blend-difference"
+        className="fixed top-0 left-0 w-2 h-2 rounded-full bg-[#212529] pointer-events-none z-[99999] transition-transform duration-100 mix-blend-difference"
         style={{ willChange: 'transform' }}
       />
       {/* Follower ring */}

@@ -1,7 +1,7 @@
 /* ============================================================
    BLISSFUL — Light Luxury Design System
    Philosophy: Clean editorial × Streetwear Luxury
-   Colors: #f5f5f5 primary bg, #212529 accent/text, #C9A84C gold
+   Colors: #f5f5f5 primary bg, #212529 accent/text, #212529 gold
    Typography: Space Grotesk (display) + Barlow Condensed (nav) + DM Sans (body)
    ============================================================ */
 
@@ -49,8 +49,8 @@
   --color-sidebar-ring: var(--sidebar-ring);
 
   /* Brand custom tokens */
-  --color-gold: #C9A84C;
-  --color-gold-light: #E8C96A;
+  --color-gold: #212529;
+  --color-gold-light: #212529;
   --color-chrome: #888888;
   --color-brand-bg: #f5f5f5;
   --color-brand-accent: #212529;
@@ -77,8 +77,8 @@
   --destructive-foreground: oklch(0.985 0 0);
   --border: oklch(0.88 0 0);               /* #e0e0e0 */
   --input: oklch(0.93 0 0);
-  --ring: oklch(0.72 0.12 75);             /* gold ring */
-  --chart-1: oklch(0.72 0.12 75);
+  --ring: oklch(0.18 0.008 264);             /* gold ring */
+  --chart-1: oklch(0.18 0.008 264);
   --chart-2: oklch(0.60 0.10 75);
   --chart-3: oklch(0.50 0.08 75);
   --chart-4: oklch(0.40 0.06 75);
@@ -90,7 +90,7 @@
   --sidebar-accent: oklch(0.93 0 0);
   --sidebar-accent-foreground: oklch(0.18 0.008 264);
   --sidebar-border: oklch(0.88 0 0);
-  --sidebar-ring: oklch(0.72 0.12 75);
+  --sidebar-ring: oklch(0.18 0.008 264);
 }
 
 @layer base {
@@ -175,18 +175,18 @@
 
   /* Gold accent text */
   .text-gold {
-    color: #C9A84C;
+    color: #212529;
   }
 
   /* Gold border */
   .border-gold {
-    border-color: #C9A84C;
+    border-color: #212529;
   }
 
   /* Thin gold line divider */
   .gold-divider {
     height: 1px;
-    background: linear-gradient(90deg, transparent, #C9A84C 30%, #C9A84C 70%, transparent);
+    background: linear-gradient(90deg, transparent, #212529 30%, #212529 70%, transparent);
     width: 100%;
   }
 
@@ -262,7 +262,7 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #C9A84C;
+    background: #212529;
     border-radius: 2px;
   }
 
@@ -288,8 +288,8 @@
   }
 
   .size-btn:hover {
-    border-color: #C9A84C;
-    color: #C9A84C;
+    border-color: #212529;
+    color: #212529;
   }
 
   .size-btn.selected {

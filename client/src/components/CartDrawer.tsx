@@ -1,6 +1,6 @@
 /* ============================================================
    BLISSFUL — Cart Drawer Component
-   Palette: #f5f5f5 bg, #212529 text, #C9A84C gold
+   Palette: #f5f5f5 bg, #212529 text, #212529 gold
    Design: Slides in from right, clean light luxury feel
    ============================================================ */
 
@@ -48,7 +48,7 @@ export default function CartDrawer({ isOpen, onClose, items, onRemoveItem, onUpd
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-[#e8e8e8]">
           <div className="flex items-center gap-3">
-            <ShoppingBag size={18} strokeWidth={1.5} className="text-[#C9A84C]" />
+            <ShoppingBag size={18} strokeWidth={1.5} className="text-[#212529]" />
             <span className="font-condensed font-bold text-lg tracking-[0.1em] text-[#212529] uppercase">
               Your Bag
             </span>
@@ -108,7 +108,7 @@ export default function CartDrawer({ isOpen, onClose, items, onRemoveItem, onUpd
                     <p className="font-condensed text-[#212529]/45 text-xs mt-1 tracking-wide">
                       {item.size} / {item.color}
                     </p>
-                    <p className="font-condensed text-[#C9A84C] font-bold text-sm mt-1">
+                    <p className="font-condensed text-[#212529] font-bold text-sm mt-1">
                       ${item.product.price}
                     </p>
 
@@ -155,11 +155,11 @@ export default function CartDrawer({ isOpen, onClose, items, onRemoveItem, onUpd
             </div>
 
             {/* Gold divider */}
-            <div className="h-px bg-[#C9A84C]/30" />
+            <div className="h-px bg-[#212529]/30" />
 
             {/* Checkout button */}
             <button
-              className="w-full py-4 bg-[#212529] text-[#f5f5f5] font-condensed font-bold text-sm tracking-[0.25em] uppercase transition-all duration-300 hover:bg-[#C9A84C] hover:text-[#212529] active:scale-[0.98]"
+              className="w-full py-4 bg-[#212529] text-[#f5f5f5] font-condensed font-bold text-sm tracking-[0.25em] uppercase transition-all duration-300 hover:bg-[#212529] hover:text-[#212529] active:scale-[0.98]"
               onClick={() => {
                 toast('Checkout coming soon', {
                   description: 'Full payment processing launching with the next drop.',

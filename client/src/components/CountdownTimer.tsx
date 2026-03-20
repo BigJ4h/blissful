@@ -1,6 +1,6 @@
 /* ============================================================
    BLISSFUL — Drop Countdown Section
-   Palette: #f5f5f5 bg, #212529 text, #C9A84C gold
+   Palette: #f5f5f5 bg, #212529 text, #212529 gold
    Design: Clean, premium — Supreme-style drop urgency
    ============================================================ */
 
@@ -100,14 +100,14 @@ export default function CountdownTimer() {
         <div className="max-w-xl mx-auto text-center">
           {/* Label */}
           <div className="flex items-center justify-center gap-4 mb-8">
-            <div className="w-8 h-px bg-[#C9A84C]/60" />
+            <div className="w-8 h-px bg-[#212529]/60" />
             <span
-              className="font-condensed text-[#C9A84C] uppercase"
+              className="font-condensed text-[#212529] uppercase"
               style={{ fontSize: '11px', letterSpacing: '0.5em' }}
             >
               Next Drop
             </span>
-            <div className="w-8 h-px bg-[#C9A84C]/60" />
+            <div className="w-8 h-px bg-[#212529]/60" />
           </div>
 
           <h2
@@ -126,11 +126,11 @@ export default function CountdownTimer() {
           {/* Countdown digits */}
           <div className="flex items-center justify-center gap-6 md:gap-10 mb-12">
             <DigitBlock value={timeLeft.days} label="Days" />
-            <span className="font-condensed text-[#C9A84C]/50 font-black mb-5" style={{ fontSize: '2rem' }}>:</span>
+            <span className="font-condensed text-[#212529]/50 font-black mb-5" style={{ fontSize: '2rem' }}>:</span>
             <DigitBlock value={timeLeft.hours} label="Hours" />
-            <span className="font-condensed text-[#C9A84C]/50 font-black mb-5" style={{ fontSize: '2rem' }}>:</span>
+            <span className="font-condensed text-[#212529]/50 font-black mb-5" style={{ fontSize: '2rem' }}>:</span>
             <DigitBlock value={timeLeft.minutes} label="Min" />
-            <span className="font-condensed text-[#C9A84C]/50 font-black mb-5" style={{ fontSize: '2rem' }}>:</span>
+            <span className="font-condensed text-[#212529]/50 font-black mb-5" style={{ fontSize: '2rem' }}>:</span>
             <DigitBlock value={timeLeft.seconds} label="Sec" />
           </div>
 
@@ -142,7 +142,7 @@ export default function CountdownTimer() {
               onChange={(e) => setEmail(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleNotify()}
               placeholder="your@email.com"
-              className="flex-1 px-4 py-3 bg-[#f5f5f5] border border-[#d0d0d0] text-[#212529] outline-none font-body placeholder:text-[#212529]/30 focus:border-[#C9A84C]"
+              className="flex-1 px-4 py-3 bg-[#f5f5f5] border border-[#d0d0d0] text-[#212529] outline-none font-body placeholder:text-[#212529]/30 focus:border-[#212529]"
               style={{
                 fontSize: '12px',
                 letterSpacing: '0.05em',
@@ -152,7 +152,7 @@ export default function CountdownTimer() {
             />
             <button
               onClick={handleNotify}
-              className="px-5 py-3 bg-[#212529] text-[#f5f5f5] font-condensed font-bold uppercase transition-all duration-300 hover:bg-[#C9A84C] hover:text-[#212529] active:scale-[0.98] shrink-0"
+              className="px-5 py-3 bg-[#212529] text-[#f5f5f5] font-condensed font-bold uppercase transition-all duration-300 hover:bg-[#212529] hover:text-[#212529] active:scale-[0.98] shrink-0"
               style={{ fontSize: '11px', letterSpacing: '0.25em' }}
             >
               NOTIFY ME

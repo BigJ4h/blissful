@@ -46,7 +46,7 @@ export default function MarqueeTicker({ variant = 'gold' }: MarqueeTickerProps) 
     <div
       className={`overflow-hidden py-3 border-y ${
         isGold
-          ? 'bg-[#C9A84C] border-[#C9A84C]'
+          ? 'bg-[#212529] border-[#212529]'
           : 'bg-[#212529] border-[#212529]'
       }`}
     >

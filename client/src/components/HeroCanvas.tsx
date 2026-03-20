@@ -58,7 +58,7 @@ export default function HeroCanvas({ scrollY }: HeroCanvasProps) {
 
     const particleMat = new THREE.PointsMaterial({
       size: 0.025,
-      color: 0xC9A84C,
+      color: 0x212529,
       transparent: true,
       opacity: 0.35,
       sizeAttenuation: true,
@@ -72,7 +72,7 @@ export default function HeroCanvas({ scrollY }: HeroCanvasProps) {
     // === ABSTRACT MATTE GOLD ORB — minimal, elegant ===
     const orbGeo = new THREE.SphereGeometry(1.2, 64, 64);
     const orbMat = new THREE.MeshStandardMaterial({
-      color: 0xC9A84C,
+      color: 0x212529,
       roughness: 0.92,
       metalness: 0.08,
     });
@@ -88,7 +88,7 @@ export default function HeroCanvas({ scrollY }: HeroCanvasProps) {
     keyLight.position.set(4, 5, 4);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xC9A84C, 0.4);
+    const fillLight = new THREE.DirectionalLight(0x212529, 0.4);
     fillLight.position.set(-5, -2, 2);
     scene.add(fillLight);
 

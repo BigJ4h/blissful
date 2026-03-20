@@ -92,7 +92,7 @@ export default function AmbientSound() {
             duration: 8000,
             style: {
               background: 'linear-gradient(135deg, #0D0D0D, #1A1200)',
-              border: '1px solid #C9A84C',
+              border: '1px solid #212529',
               color: '#F2EDE4',
             },
           });
@@ -122,7 +122,7 @@ export default function AmbientSound() {
         position: absolute;
         width: ${size}px;
         height: ${size}px;
-        background: ${Math.random() > 0.5 ? '#C9A84C' : '#E8C96A'};
+        background: ${Math.random() > 0.5 ? '#212529' : '#212529'};
         border-radius: 50%;
         left: ${Math.random() * 100}vw;
         top: -20px;
@@ -154,7 +154,7 @@ export default function AmbientSound() {
         onClick={toggleSound}
         className={`group flex items-center gap-2 px-3 py-2 border transition-all duration-300 ${
           playing
-            ? 'border-[#C9A84C] bg-[#C9A84C]/10 text-[#C9A84C]'
+            ? 'border-[#212529] bg-[#212529]/10 text-[#212529]'
             : 'border-[#d0d0d0] bg-[#f5f5f5]/90 text-[#212529]/35 hover:border-[#212529]/40 hover:text-[#212529]/60'
         } backdrop-blur-sm`}
         title={playing ? 'Mute ambient' : 'Play ambient'}

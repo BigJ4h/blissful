@@ -1,7 +1,7 @@
 /* ============================================================
    BLISSFUL — Hero Section
    Design: Light luxury fashion campaign
-   Palette: #f5f5f5 bg, #212529 text, #C9A84C gold
+   Palette: #f5f5f5 bg, #212529 text, #212529 gold
    Philosophy: Calm. Confident. Minimal. The product IS the hero.
    ============================================================ */
 
@@ -108,7 +108,7 @@ export default function HeroSection({ scrollY }: HeroSectionProps) {
           }}
         >
           <span
-            className="font-condensed text-[#C9A84C] uppercase"
+            className="font-condensed text-[#212529] uppercase"
             style={{ fontSize: '11px', letterSpacing: '0.5em' }}
           >
             SS26 Collection
@@ -133,7 +133,7 @@ export default function HeroSection({ scrollY }: HeroSectionProps) {
         <div
           style={{
             height: '1px',
-            background: 'linear-gradient(90deg, #C9A84C 0%, rgba(201,168,76,0.15) 100%)',
+            background: 'linear-gradient(90deg, #212529 0%, rgba(201,168,76,0.15) 100%)',
             marginTop: '18px',
             marginBottom: '18px',
             width: loaded ? '180px' : '0px',
@@ -184,7 +184,7 @@ export default function HeroSection({ scrollY }: HeroSectionProps) {
             transition: 'opacity 1s ease 1.35s, transform 1s ease 1.35s',
           }}
           onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.background = '#C9A84C';
+            (e.currentTarget as HTMLElement).style.background = '#212529';
             (e.currentTarget as HTMLElement).style.color = '#212529';
           }}
           onMouseLeave={(e) => {
