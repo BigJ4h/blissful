@@ -1,7 +1,8 @@
 /* ============================================================
    BLISSFUL — Home Page
-   Design: Dark Void Minimalism × Streetwear Luxury
-   Sections: Navbar → Hero (3D) → Marquee → Products → Countdown → Footer
+   Design: Chrome Hearts / Fear of God / Yeezy energy
+   Sections: Navbar → Hero → Trust Bar → Featured → Products
+             → Cinematic Feature → Quality Detail → Drop → Footer
    ============================================================ */
 
 import { useState, useEffect, useRef, useCallback } from 'react';
@@ -25,32 +26,26 @@ export default function Home() {
   const [cartOpen, setCartOpen] = useState(false);
   const productsRef = useRef<HTMLDivElement>(null);
 
-  // Scroll tracking
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Scroll reveal observer
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
+          if (entry.isIntersecting) entry.target.classList.add('visible');
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
     );
-
     const reveals = document.querySelectorAll('.reveal');
     reveals.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, [activeFilter]);
 
-  // Cart operations
   const handleAddToCart = useCallback((product: Product, size: string, color: string) => {
     setCartItems((prev) => {
       const existing = prev.find(
@@ -65,7 +60,6 @@ export default function Home() {
       }
       return [...prev, { product, size, color, quantity: 1 }];
     });
-    // Open cart drawer after a brief delay
     setTimeout(() => setCartOpen(true), 400);
   }, []);
 
@@ -76,10 +70,7 @@ export default function Home() {
   }, []);
 
   const handleUpdateQuantity = useCallback((productId: string, size: string, color: string, quantity: number) => {
-    if (quantity <= 0) {
-      handleRemoveItem(productId, size, color);
-      return;
-    }
+    if (quantity <= 0) { handleRemoveItem(productId, size, color); return; }
     setCartItems((prev) =>
       prev.map((item) =>
         item.product.id === productId && item.size === size && item.color === color
@@ -112,7 +103,7 @@ export default function Home() {
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="min-h-screen bg-[#080808] noise-overlay page-enter">
+    <div className="min-h-screen bg-[#080808] page-enter">
       {/* Navbar */}
       <Navbar
         cartCount={cartCount}
@@ -122,44 +113,97 @@ export default function Home() {
         activeFilter={activeFilter}
       />
 
-      {/* Hero Section */}
+      {/* ── HERO ── */}
       <HeroSection scrollY={scrollY} />
 
-      {/* Gold marquee ticker */}
+      {/* ── TRUST BAR ── */}
+      <section className="bg-[#0A0A0A] border-y border-[#1A1A1A]">
+        <div className="container">
+          <div className="grid grid-cols-3 divide-x divide-[#1A1A1A] py-5">
+            {[
+              { label: 'LIMITED DROP', sub: 'No Restocks' },
+              { label: 'High Quality Denim', sub: 'Premium Construction' },
+              { label: 'Designed For', sub: 'Statement Fits' },
+            ].map((item, i) => (
+              <div key={i} className="reveal flex flex-col items-center justify-center text-center px-4 py-2" style={{ transitionDelay: `${i * 80}ms` }}>
+                <span
+                  className="font-condensed text-[#F2EDE4] uppercase block"
+                  style={{ fontSize: '11px', letterSpacing: '0.3em', fontWeight: 700 }}
+                >
+                  {item.label}
+                </span>
+                <span
+                  className="font-body text-[#D4C5A9]/35 block mt-0.5"
+                  style={{ fontSize: '10px', letterSpacing: '0.15em' }}
+                >
+                  {item.sub}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── GOLD MARQUEE ── */}
       <MarqueeTicker variant="gold" />
 
-      {/* Featured Product Spotlight */}
-      <section className="py-16 bg-[#080808] border-b border-[#1A1A1A]">
+      {/* ── FEATURED PRODUCT SPOTLIGHT ── */}
+      <section className="py-20 bg-[#080808] border-b border-[#141414]">
         <div className="container">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-            {/* Left: Product image */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            {/* Left: Product image with studio lighting effect */}
             <div className="reveal relative">
-              <div className="aspect-[4/5] overflow-hidden bg-[#0A0A0A] relative">
+              <div
+                className="aspect-[4/5] overflow-hidden relative"
+                style={{ background: '#0A0A0A' }}
+              >
+                {/* Studio spotlight behind product */}
+                <div
+                  className="absolute inset-0 pointer-events-none"
+                  style={{
+                    background: 'radial-gradient(ellipse 70% 70% at 50% 40%, rgba(180,130,50,0.12) 0%, transparent 70%)',
+                    zIndex: 1,
+                  }}
+                />
                 <img
                   src="https://d2xsxph8kpxj0f.cloudfront.net/310519663459776877/eUWUzvNfqA9otG44WJEivs/blissful_peekaboo_jeans_main-Gg4RL6M3Xvj2BQH93m7xPR.webp"
                   alt="Peekaboo Jeans — SS26"
                   className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                  style={{ position: 'relative', zIndex: 2 }}
                 />
-                <div className="absolute top-4 left-4 bg-[#C9A84C] text-[#080808] font-condensed font-bold text-[10px] tracking-[0.15em] px-3 py-1.5 uppercase">
+                {/* Ground shadow */}
+                <div
+                  className="absolute bottom-0 left-0 right-0 pointer-events-none"
+                  style={{
+                    height: '80px',
+                    background: 'linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%)',
+                    zIndex: 3,
+                  }}
+                />
+                <div className="absolute top-4 left-4 bg-[#C9A84C] text-[#080808] font-condensed font-bold text-[10px] tracking-[0.15em] px-3 py-1.5 uppercase" style={{ zIndex: 4 }}>
                   New Drop
                 </div>
               </div>
             </div>
 
             {/* Right: Product info */}
-            <div className="reveal" style={{ transitionDelay: '150ms' }}>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-6 h-px bg-[#C9A84C]" />
-                <span className="font-condensed text-[#C9A84C] text-xs tracking-[0.4em] uppercase">Featured</span>
+            <div className="reveal" style={{ transitionDelay: '120ms' }}>
+              <div className="flex items-center gap-3 mb-5">
+                <div className="w-8 h-px bg-[#C9A84C]" />
+                <span className="font-condensed text-[#C9A84C] uppercase" style={{ fontSize: '11px', letterSpacing: '0.45em' }}>Featured Drop</span>
               </div>
-              <h2 className="font-display font-black text-[#F2EDE4] text-4xl md:text-6xl tracking-tight mb-2">
+              <h2
+                className="font-condensed font-black text-[#F2EDE4] uppercase leading-none mb-2"
+                style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', letterSpacing: '0.05em' }}
+              >
                 "Peekaboo"<br />
-                <span className="text-[#C9A84C]">Jeans</span>
+                <span style={{ color: '#C9A84C' }}>Jeans</span>
               </h2>
-              <p className="font-condensed text-[#D4C5A9]/50 text-2xl font-bold mb-6">$50</p>
-              <p className="font-body text-[#D4C5A9]/50 text-sm leading-relaxed mb-8 max-w-sm">
-                Wide-leg silhouette with signature Blissful patch detail. 14oz Japanese selvedge denim. Natural wrinkle behavior, authentic stitching. Available in four colorways.
+              <p className="font-condensed text-[#D4C5A9]/45 font-bold mb-6" style={{ fontSize: '1.5rem' }}>$50</p>
+              <p className="font-body text-[#D4C5A9]/45 text-sm leading-relaxed mb-8 max-w-sm">
+                Wide-leg silhouette with signature Blissful patch detail. 14oz Japanese selvedge denim. Natural wrinkle behavior, authentic stitching. Four colorways.
               </p>
+              {/* Color swatches */}
               <div className="flex gap-3 mb-8">
                 {[
                   { name: 'Raw Indigo', hex: '#2B3A6B' },
@@ -180,19 +224,22 @@ export default function Home() {
                   const el = document.getElementById('products');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="btn-liquid group relative px-8 py-3.5 bg-[#C9A84C] text-[#080808] font-condensed font-bold text-sm tracking-[0.25em] uppercase transition-all duration-300 hover:bg-[#E8C96A] active:scale-[0.98]"
+                className="px-8 py-3.5 bg-[#C9A84C] text-[#080808] font-condensed font-bold uppercase transition-all duration-300 hover:bg-[#E0BA58] active:scale-[0.98]"
+                style={{ fontSize: '12px', letterSpacing: '0.28em' }}
               >
                 SHOP NOW
               </button>
-              <div className="mt-6 pt-6 border-t border-[#1A1A1A]">
-                <p className="font-condensed text-[#F2EDE4]/20 text-xs tracking-[0.3em] uppercase">Matthew 19:26</p>
+              <div className="mt-6 pt-6 border-t border-[#181818]">
+                <p className="font-condensed text-[#F2EDE4]/15 uppercase" style={{ fontSize: '10px', letterSpacing: '0.35em' }}>
+                  Matthew 19:26
+                </p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Products Section */}
+      {/* ── PRODUCT GRID ── */}
       <section id="products" className="py-20 bg-[#080808]">
         <div className="container">
           {/* Section header */}
@@ -200,18 +247,17 @@ export default function Home() {
             <div>
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-6 h-px bg-[#C9A84C]" />
-                <span className="font-condensed text-[#C9A84C] text-xs tracking-[0.4em] uppercase font-semibold">
+                <span className="font-condensed text-[#C9A84C] uppercase" style={{ fontSize: '11px', letterSpacing: '0.45em' }}>
                   Current Drop
                 </span>
               </div>
-              <h2 className="font-display font-black text-[#F2EDE4] text-3xl md:text-5xl tracking-tight">
+              <h2 className="font-condensed font-black text-[#F2EDE4] uppercase" style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)', letterSpacing: '0.06em' }}>
                 {activeFilter === 'all' ? 'Shop All' : activeFilter === 'tops' ? 'Tops' : 'Bottoms'}
               </h2>
-              <p className="font-body text-[#D4C5A9]/30 text-sm mt-2">
+              <p className="font-body text-[#D4C5A9]/25 text-sm mt-1">
                 {filteredProducts.length} piece{filteredProducts.length !== 1 ? 's' : ''} available
               </p>
             </div>
-
             {/* Filter tabs */}
             <div className="flex gap-1">
               {[
@@ -222,11 +268,16 @@ export default function Home() {
                 <button
                   key={tab.value}
                   onClick={() => setActiveFilter(tab.value)}
-                  className={`px-4 py-2 font-condensed text-xs tracking-[0.2em] uppercase transition-all duration-300 ${
-                    activeFilter === tab.value
-                      ? 'bg-[#C9A84C] text-[#080808] font-bold'
-                      : 'border border-[#2A2A2A] text-[#F2EDE4]/40 hover:border-[#C9A84C]/40 hover:text-[#C9A84C]'
-                  }`}
+                  className="transition-all duration-300 font-condensed uppercase"
+                  style={{
+                    padding: '8px 16px',
+                    fontSize: '11px',
+                    letterSpacing: '0.2em',
+                    background: activeFilter === tab.value ? '#C9A84C' : 'transparent',
+                    color: activeFilter === tab.value ? '#080808' : 'rgba(242,237,228,0.35)',
+                    border: `1px solid ${activeFilter === tab.value ? '#C9A84C' : '#2A2A2A'}`,
+                    fontWeight: activeFilter === tab.value ? 700 : 400,
+                  }}
                 >
                   {tab.label}
                 </button>
@@ -235,15 +286,9 @@ export default function Home() {
           </div>
 
           {/* Product grid */}
-          <div
-            ref={productsRef}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"
-          >
+          <div ref={productsRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
             {filteredProducts.map((product, index) => (
-              <div
-                key={product.id}
-                className={`reveal product-stagger-${(index % 6) + 1}`}
-              >
+              <div key={product.id} className={`reveal product-stagger-${(index % 6) + 1}`}>
                 <ProductCard
                   product={product}
                   onAddToCart={handleAddToCart}
@@ -256,7 +301,7 @@ export default function Home() {
 
           {filteredProducts.length === 0 && (
             <div className="text-center py-20">
-              <p className="font-condensed text-[#F2EDE4]/20 text-lg tracking-[0.3em] uppercase">
+              <p className="font-condensed text-[#F2EDE4]/15 uppercase" style={{ fontSize: '14px', letterSpacing: '0.35em' }}>
                 No items in this category yet
               </p>
             </div>
@@ -264,42 +309,145 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Dark marquee ticker */}
+      {/* ── CINEMATIC FEATURE SECTION ── */}
+      <section
+        className="relative overflow-hidden"
+        style={{ height: '70vh', minHeight: '500px' }}
+      >
+        {/* Cinematic background image */}
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `url(https://d2xsxph8kpxj0f.cloudfront.net/310519663459776877/eUWUzvNfqA9otG44WJEivs/blissful_feature_cinematic-Wnz9QkB3nHfBbUvBWNG3xa.webp)`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center 30%',
+            transform: `translateY(${(scrollY - window.innerHeight * 2) * 0.12}px)`,
+          }}
+        />
+        {/* Dark overlay */}
+        <div
+          className="absolute inset-0"
+          style={{ background: 'linear-gradient(to right, rgba(8,8,8,0.85) 0%, rgba(8,8,8,0.5) 50%, rgba(8,8,8,0.3) 100%)' }}
+        />
+        {/* Text overlay */}
+        <div className="absolute inset-0 flex flex-col items-start justify-center pl-8 md:pl-16 lg:pl-24">
+          <div className="reveal">
+            <span className="font-condensed text-[#C9A84C] uppercase block mb-4" style={{ fontSize: '11px', letterSpacing: '0.5em' }}>
+              SS26 — Blissful
+            </span>
+            <h2
+              className="font-condensed font-black text-[#F2EDE4] uppercase leading-none"
+              style={{ fontSize: 'clamp(2.5rem, 7vw, 6rem)', letterSpacing: '0.08em' }}
+            >
+              BUILT<br />DIFFERENT
+            </h2>
+            <div className="w-16 h-px bg-[#C9A84C] my-6" />
+            <p className="font-body text-[#D4C5A9]/60 max-w-xs" style={{ fontSize: '13px', lineHeight: 1.7, letterSpacing: '0.05em' }}>
+              Premium fit. Every detail matters.<br />
+              Crafted for those who demand more.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── QUALITY DETAIL SECTION ── */}
+      <section className="py-20 bg-[#080808] border-t border-[#141414]">
+        <div className="container">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            {/* Left: Denim close-up */}
+            <div className="reveal order-2 md:order-1">
+              <div className="aspect-[4/3] overflow-hidden relative">
+                <img
+                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663459776877/eUWUzvNfqA9otG44WJEivs/blissful_denim_closeup-6DCD2ckdTWriXtZuDYsDZE.webp"
+                  alt="Premium denim detail"
+                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+                />
+                {/* Subtle vignette */}
+                <div
+                  className="absolute inset-0 pointer-events-none"
+                  style={{ background: 'linear-gradient(135deg, rgba(8,8,8,0.3) 0%, transparent 50%, rgba(8,8,8,0.2) 100%)' }}
+                />
+              </div>
+            </div>
+
+            {/* Right: Quality details */}
+            <div className="reveal order-1 md:order-2" style={{ transitionDelay: '100ms' }}>
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-6 h-px bg-[#C9A84C]" />
+                <span className="font-condensed text-[#C9A84C] uppercase" style={{ fontSize: '11px', letterSpacing: '0.45em' }}>
+                  The Craft
+                </span>
+              </div>
+              <h2
+                className="font-condensed font-black text-[#F2EDE4] uppercase leading-none mb-8"
+                style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)', letterSpacing: '0.06em' }}
+              >
+                Every Detail.<br />
+                <span style={{ color: '#C9A84C' }}>Intentional.</span>
+              </h2>
+
+              {/* Quality bullets */}
+              <div className="space-y-4">
+                {[
+                  { title: 'Heavyweight Denim', desc: '14oz Japanese selvedge — built to age beautifully' },
+                  { title: 'Custom Wash', desc: 'Each colorway individually treated for authentic character' },
+                  { title: 'Tailored Wide Fit', desc: 'Precision-cut for the modern silhouette' },
+                  { title: 'Durable Stitching', desc: 'Chain-stitch construction, reinforced at every stress point' },
+                ].map((item, i) => (
+                  <div key={i} className="flex gap-4 items-start">
+                    <div className="w-1 h-1 rounded-full bg-[#C9A84C] mt-2 shrink-0" />
+                    <div>
+                      <span className="font-condensed text-[#F2EDE4] font-bold block" style={{ fontSize: '13px', letterSpacing: '0.1em' }}>
+                        {item.title}
+                      </span>
+                      <span className="font-body text-[#D4C5A9]/40 block mt-0.5" style={{ fontSize: '12px' }}>
+                        {item.desc}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── DARK MARQUEE ── */}
       <MarqueeTicker variant="dark" />
 
-      {/* Countdown Timer */}
+      {/* ── DROP COUNTDOWN ── */}
       <CountdownTimer />
 
-      {/* Brand statement section */}
-      <section className="py-24 bg-[#080808] overflow-hidden relative">
+      {/* ── BRAND STATEMENT ── */}
+      <section className="py-24 bg-[#080808] overflow-hidden relative border-t border-[#141414]">
         <div className="container">
           <div className="max-w-3xl reveal">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-6 h-px bg-[#C9A84C]" />
-              <span className="font-condensed text-[#C9A84C] text-xs tracking-[0.4em] uppercase">
+              <span className="font-condensed text-[#C9A84C] uppercase" style={{ fontSize: '11px', letterSpacing: '0.45em' }}>
                 The Brand
               </span>
             </div>
             <h2
-              className="font-display font-black text-[#F2EDE4] leading-none mb-8"
-              style={{ fontSize: 'clamp(2.5rem, 8vw, 6rem)' }}
+              className="font-condensed font-black text-[#F2EDE4] uppercase leading-none mb-8"
+              style={{ fontSize: 'clamp(2.5rem, 8vw, 6rem)', letterSpacing: '0.05em' }}
             >
               Crafted for the<br />
-              <span className="text-[#C9A84C]">exceptional.</span>
+              <span style={{ color: '#C9A84C' }}>exceptional.</span>
             </h2>
-            <p className="font-body text-[#D4C5A9]/50 text-base leading-relaxed max-w-xl">
+            <p className="font-body text-[#D4C5A9]/45 leading-relaxed max-w-xl" style={{ fontSize: '14px' }}>
               Blissful is more than a brand — it's a declaration. Every stitch, every silhouette, every drop is designed with intention. We don't follow trends. We set the standard.
             </p>
           </div>
 
-          {/* Large background text */}
+          {/* Large watermark text */}
           <div
             className="absolute right-[-5%] top-1/2 -translate-y-1/2 pointer-events-none select-none overflow-hidden"
             style={{
               fontSize: 'clamp(8rem, 18vw, 18rem)',
               fontFamily: "'Barlow Condensed', sans-serif",
               fontWeight: 900,
-              color: 'rgba(201, 168, 76, 0.04)',
+              color: 'rgba(201, 168, 76, 0.03)',
               letterSpacing: '-0.02em',
               lineHeight: 1,
               whiteSpace: 'nowrap',
@@ -310,13 +458,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Footer */}
+      {/* ── FOOTER ── */}
       <Footer />
 
-      {/* Ambient Sound Toggle + Easter Egg */}
+      {/* ── AMBIENT SOUND ── */}
       <AmbientSound />
 
-      {/* Cart Drawer */}
+      {/* ── CART DRAWER ── */}
       <CartDrawer
         isOpen={cartOpen}
         onClose={() => setCartOpen(false)}

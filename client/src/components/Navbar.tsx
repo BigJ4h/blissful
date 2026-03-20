@@ -121,7 +121,7 @@ export default function Navbar({ cartCount, wishlistCount, onOpenCart, onFilterC
             >
               <ShoppingBag size={18} strokeWidth={1.5} />
               {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#C9A84C] text-[#080808] text-[9px] font-bold flex items-center justify-center font-condensed animate-pulse-gold">
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#C9A84C] text-[#080808] text-[9px] font-bold flex items-center justify-center font-condensed">
                   {cartCount}
                 </span>
               )}

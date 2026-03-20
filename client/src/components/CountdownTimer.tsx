@@ -1,13 +1,12 @@
 /* ============================================================
-   BLISSFUL — Countdown Timer Component
-   Design: Drop-style countdown for next release
-   Philosophy: Scarcity creates desire — time is the ultimate luxury
+   BLISSFUL — Drop Countdown Section
+   Design: Clean, premium — Supreme-style drop urgency
+   Philosophy: Scarcity creates desire. Calm but urgent.
    ============================================================ */
 
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
 
-// Next drop: 7 days from now
 const getDropDate = () => {
   const d = new Date();
   d.setDate(d.getDate() + 7);
@@ -38,82 +37,130 @@ function getTimeLeft(): TimeLeft {
 function DigitBlock({ value, label }: { value: number; label: string }) {
   const str = String(value).padStart(2, '0');
   return (
-    <div className="flex flex-col items-center gap-1">
-      <div className="relative">
-        <div className="countdown-digit text-[#F2EDE4] font-display font-black leading-none"
-          style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)' }}>
-          {str}
-        </div>
-        {/* Gold underline */}
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-[#C9A84C]/40" />
+    <div className="flex flex-col items-center gap-2">
+      <div
+        className="countdown-digit text-[#F2EDE4] font-condensed font-black leading-none tabular-nums"
+        style={{ fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', letterSpacing: '-0.02em' }}
+      >
+        {str}
       </div>
-      <span className="font-condensed text-[#F2EDE4]/30 text-[9px] tracking-[0.3em] uppercase">{label}</span>
+      <span
+        className="font-condensed text-[#D4C5A9]/30 uppercase"
+        style={{ fontSize: '9px', letterSpacing: '0.35em' }}
+      >
+        {label}
+      </span>
     </div>
   );
 }
 
 export default function CountdownTimer() {
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(getTimeLeft());
+  const [email, setEmail] = useState('');
 
   useEffect(() => {
     const interval = setInterval(() => setTimeLeft(getTimeLeft()), 1000);
     return () => clearInterval(interval);
   }, []);
 
+  const handleNotify = () => {
+    if (!email.trim() || !email.includes('@')) {
+      toast.error('Enter a valid email', {
+        style: { background: '#0D0D0D', border: '1px solid rgba(201,168,76,0.3)', color: '#F2EDE4' },
+      });
+      return;
+    }
+    toast("You're on the list", {
+      description: "We'll notify you when the drop goes live.",
+      style: { background: '#0D0D0D', border: '1px solid rgba(201,168,76,0.5)', color: '#F2EDE4' },
+    });
+    setEmail('');
+  };
+
   return (
-    <section className="relative py-20 overflow-hidden bg-[#080808]">
-      {/* Background texture */}
+    <section
+      className="relative py-24 overflow-hidden"
+      style={{
+        background: '#060606',
+        borderTop: '1px solid #141414',
+        borderBottom: '1px solid #141414',
+      }}
+    >
+      {/* Subtle warm glow center */}
       <div
-        className="absolute inset-0 opacity-30"
+        className="absolute inset-0 pointer-events-none"
         style={{
-          backgroundImage: `url("https://d2xsxph8kpxj0f.cloudfront.net/310519663459776877/eUWUzvNfqA9otG44WJEivs/blissful_particles_texture-DCQQtwGJW7sZicoVLUkDgv.webp")`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
+          background: 'radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,168,76,0.04) 0%, transparent 70%)',
         }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#080808] via-transparent to-[#080808]" />
 
       <div className="container relative z-10">
-        <div className="max-w-2xl mx-auto text-center">
+        <div className="max-w-xl mx-auto text-center">
           {/* Label */}
-          <div className="inline-flex items-center gap-3 mb-8">
-            <div className="w-8 h-px bg-[#C9A84C]/50" />
-            <span className="font-condensed text-[#C9A84C] text-xs tracking-[0.4em] uppercase font-semibold">
+          <div className="flex items-center justify-center gap-4 mb-8">
+            <div className="w-8 h-px bg-[#C9A84C]/40" />
+            <span
+              className="font-condensed text-[#C9A84C] uppercase"
+              style={{ fontSize: '11px', letterSpacing: '0.5em' }}
+            >
               Next Drop
             </span>
-            <div className="w-8 h-px bg-[#C9A84C]/50" />
+            <div className="w-8 h-px bg-[#C9A84C]/40" />
           </div>
 
-          <h2 className="font-display font-black text-[#F2EDE4] text-2xl md:text-4xl tracking-tight mb-2">
+          <h2
+            className="font-condensed font-black text-[#F2EDE4] uppercase leading-none mb-3"
+            style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', letterSpacing: '0.08em' }}
+          >
             SS26 Collection
           </h2>
-          <p className="font-body text-[#D4C5A9]/50 text-sm mb-10">
-            Something exclusive is coming. Be ready.
+          <p
+            className="font-body text-[#D4C5A9]/35 mb-12"
+            style={{ fontSize: '13px', letterSpacing: '0.05em' }}
+          >
+            Something exclusive is coming. No restocks.
           </p>
 
-          {/* Countdown */}
-          <div className="flex items-center justify-center gap-6 md:gap-10">
+          {/* Countdown digits */}
+          <div className="flex items-center justify-center gap-6 md:gap-10 mb-12">
             <DigitBlock value={timeLeft.days} label="Days" />
-            <span className="text-[#C9A84C]/40 font-display font-black text-3xl mb-4">:</span>
+            <span className="font-condensed text-[#C9A84C]/25 font-black mb-5" style={{ fontSize: '2rem' }}>:</span>
             <DigitBlock value={timeLeft.hours} label="Hours" />
-            <span className="text-[#C9A84C]/40 font-display font-black text-3xl mb-4">:</span>
+            <span className="font-condensed text-[#C9A84C]/25 font-black mb-5" style={{ fontSize: '2rem' }}>:</span>
             <DigitBlock value={timeLeft.minutes} label="Min" />
-            <span className="text-[#C9A84C]/40 font-display font-black text-3xl mb-4">:</span>
+            <span className="font-condensed text-[#C9A84C]/25 font-black mb-5" style={{ fontSize: '2rem' }}>:</span>
             <DigitBlock value={timeLeft.seconds} label="Sec" />
           </div>
 
-          {/* Notify button */}
-          <button
-            className="mt-10 px-8 py-3 border border-[#C9A84C]/40 text-[#C9A84C] font-condensed text-xs tracking-[0.3em] uppercase hover:bg-[#C9A84C]/10 transition-all duration-300"
-          onClick={() => {
-            toast('You\'re on the list', {
-                description: 'We\'ll notify you when the drop goes live.',
-                style: { background: '#0D0D0D', border: '1px solid rgba(201,168,76,0.3)', color: '#F2EDE4' },
-              });
-            }}
+          {/* Email signup */}
+          <div className="flex gap-0 max-w-sm mx-auto">
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && handleNotify()}
+              placeholder="your@email.com"
+              className="flex-1 px-4 py-3 bg-[#0D0D0D] border border-[#2A2A2A] text-[#F2EDE4] outline-none font-body"
+              style={{
+                fontSize: '12px',
+                letterSpacing: '0.05em',
+                borderRight: 'none',
+              }}
+            />
+            <button
+              onClick={handleNotify}
+              className="px-5 py-3 bg-[#C9A84C] text-[#080808] font-condensed font-bold uppercase transition-all duration-300 hover:bg-[#E0BA58] active:scale-[0.98] shrink-0"
+              style={{ fontSize: '11px', letterSpacing: '0.25em' }}
+            >
+              NOTIFY ME
+            </button>
+          </div>
+          <p
+            className="font-body text-[#D4C5A9]/20 mt-3"
+            style={{ fontSize: '10px', letterSpacing: '0.05em' }}
           >
-            NOTIFY ME
-          </button>
+            No spam. Drop notifications only.
+          </p>
         </div>
       </div>
     </section>
