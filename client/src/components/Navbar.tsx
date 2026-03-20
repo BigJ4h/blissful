@@ -1,0 +1,214 @@
+/* ============================================================
+   BLISSFUL — Navbar Component
+   Design: Ultra-thin transparent nav, becomes opaque on scroll
+   Philosophy: Dark Void — nav recedes until needed
+   ============================================================ */
+
+import { useState, useEffect } from 'react';
+import { ShoppingBag, User, Heart, Package, HelpCircle, X, Menu } from 'lucide-react';
+import { toast } from 'sonner';
+
+interface NavbarProps {
+  cartCount: number;
+  wishlistCount: number;
+  onOpenCart: () => void;
+  onFilterChange: (filter: string) => void;
+  activeFilter: string;
+}
+
+export default function Navbar({ cartCount, wishlistCount, onOpenCart, onFilterChange, activeFilter }: NavbarProps) {
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 60);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const navLinks = [
+    { label: 'SHOP ALL', value: 'all' },
+    { label: 'TOPS', value: 'tops' },
+    { label: 'BOTTOMS', value: 'bottoms' },
+  ];
+
+  return (
+    <>
+      <nav
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+          scrolled
+            ? 'bg-[#080808]/95 backdrop-blur-md border-b border-[#C9A84C]/20 py-3'
+            : 'bg-transparent py-5'
+        }`}
+      >
+        <div className="container flex items-center justify-between">
+          {/* Logo */}
+          <a
+            href="#"
+            className="font-condensed font-black text-2xl tracking-[0.15em] text-[#F2EDE4] hover:text-[#C9A84C] transition-colors duration-300 uppercase"
+            onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+          >
+            BLISSFUL
+          </a>
+
+          {/* Center Nav Links */}
+          <div className="hidden md:flex items-center gap-8">
+            {navLinks.map((link) => (
+              <button
+                key={link.value}
+                onClick={() => {
+                  onFilterChange(link.value);
+                  const el = document.getElementById('products');
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className={`nav-link text-sm ${
+                  activeFilter === link.value
+                    ? 'text-[#C9A84C]'
+                    : 'text-[#F2EDE4]/80'
+                }`}
+              >
+                {link.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Right Icons */}
+          <div className="flex items-center gap-4">
+            {/* Account */}
+            <button
+              className="hidden md:flex text-[#F2EDE4]/70 hover:text-[#C9A84C] transition-colors duration-300 p-1"
+              title="Account"
+              onClick={() => {
+                toast('Account feature coming soon', { description: 'Sign in & order history launching with the next drop.', style: { background: '#0D0D0D', border: '1px solid rgba(201,168,76,0.2)', color: '#F2EDE4' } });
+              }}
+            >
+              <User size={18} strokeWidth={1.5} />
+            </button>
+
+            {/* Wishlist */}
+            <button
+              className="hidden md:flex text-[#F2EDE4]/70 hover:text-[#C9A84C] transition-colors duration-300 p-1 relative"
+              title="Wishlist"
+              onClick={() => {
+                const el = document.getElementById('products');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }}
+            >
+              <Heart size={18} strokeWidth={1.5} />
+              {wishlistCount > 0 && (
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#C9A84C] text-[#080808] text-[9px] font-bold flex items-center justify-center font-condensed">
+                  {wishlistCount}
+                </span>
+              )}
+            </button>
+
+            {/* Orders */}
+            <button
+              className="hidden md:flex text-[#F2EDE4]/70 hover:text-[#C9A84C] transition-colors duration-300 p-1"
+              title="Orders"
+              onClick={() => {
+                toast('Orders coming soon', { description: 'Track your drops here.', style: { background: '#0D0D0D', border: '1px solid rgba(201,168,76,0.2)', color: '#F2EDE4' } });
+              }}
+            >
+              <Package size={18} strokeWidth={1.5} />
+            </button>
+
+            {/* Cart Bag */}
+            <button
+              onClick={onOpenCart}
+              className="relative flex items-center gap-2 text-[#F2EDE4]/70 hover:text-[#C9A84C] transition-colors duration-300 p-1"
+              title="Bag"
+            >
+              <ShoppingBag size={18} strokeWidth={1.5} />
+              {cartCount > 0 && (
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#C9A84C] text-[#080808] text-[9px] font-bold flex items-center justify-center font-condensed animate-pulse-gold">
+                  {cartCount}
+                </span>
+              )}
+            </button>
+
+            {/* Mobile menu toggle */}
+            <button
+              className="md:hidden text-[#F2EDE4]/70 hover:text-[#C9A84C] transition-colors duration-300 p-1"
+              onClick={() => setMenuOpen(!menuOpen)}
+            >
+              {menuOpen ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Mobile Menu Drawer */}
+      <div
+        className={`fixed inset-0 z-40 transition-all duration-500 md:hidden ${
+          menuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+      >
+        {/* Backdrop */}
+        <div
+          className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+          onClick={() => setMenuOpen(false)}
+        />
+        {/* Menu Panel */}
+        <div
+          className={`absolute right-0 top-0 h-full w-72 bg-[#0D0D0D] border-l border-[#C9A84C]/20 flex flex-col transition-transform duration-500 ${
+            menuOpen ? 'translate-x-0' : 'translate-x-full'
+          }`}
+        >
+          <div className="flex items-center justify-between p-6 border-b border-[#C9A84C]/10">
+            <span className="font-condensed font-black text-xl tracking-widest text-[#F2EDE4]">MENU</span>
+            <button onClick={() => setMenuOpen(false)} className="text-[#F2EDE4]/60 hover:text-[#C9A84C]">
+              <X size={20} strokeWidth={1.5} />
+            </button>
+          </div>
+
+          <div className="flex flex-col p-6 gap-6">
+            {navLinks.map((link) => (
+              <button
+                key={link.value}
+                onClick={() => {
+                  onFilterChange(link.value);
+                  setMenuOpen(false);
+                  setTimeout(() => {
+                    const el = document.getElementById('products');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }, 300);
+                }}
+                className={`nav-link text-left text-lg ${
+                  activeFilter === link.value ? 'text-[#C9A84C]' : 'text-[#F2EDE4]'
+                }`}
+              >
+                {link.label}
+              </button>
+            ))}
+
+            <div className="gold-divider my-2" />
+
+            <button className="nav-link text-left text-base text-[#F2EDE4]/70 flex items-center gap-3">
+              <User size={16} strokeWidth={1.5} /> Account
+            </button>
+            <button
+              onClick={() => { onOpenCart(); setMenuOpen(false); }}
+              className="nav-link text-left text-base text-[#F2EDE4]/70 flex items-center gap-3"
+            >
+              <ShoppingBag size={16} strokeWidth={1.5} /> Bag {cartCount > 0 && `(${cartCount})`}
+            </button>
+            <button className="nav-link text-left text-base text-[#F2EDE4]/70 flex items-center gap-3">
+              <Package size={16} strokeWidth={1.5} /> Orders
+            </button>
+            <button className="nav-link text-left text-base text-[#F2EDE4]/70 flex items-center gap-3">
+              <Heart size={16} strokeWidth={1.5} /> Wishlist {wishlistCount > 0 && `(${wishlistCount})`}
+            </button>
+            <button className="nav-link text-left text-base text-[#F2EDE4]/70 flex items-center gap-3">
+              <HelpCircle size={16} strokeWidth={1.5} /> Contact / Help
+            </button>
+          </div>
+
+          <div className="mt-auto p-6 border-t border-[#C9A84C]/10">
+            <p className="font-condensed text-[#C9A84C]/60 text-sm tracking-widest">Matthew 19:26</p>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
