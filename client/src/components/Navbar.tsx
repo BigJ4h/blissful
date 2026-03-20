@@ -1,7 +1,7 @@
 /* ============================================================
    BLISSFUL — Navbar Component
-   Design: Ultra-thin transparent nav, becomes opaque on scroll
-   Philosophy: Dark Void — nav recedes until needed
+   Palette: #f5f5f5 bg, #212529 text, #C9A84C gold
+   Design: Clean editorial nav — transparent on hero, solid on scroll
    ============================================================ */
 
 import { useState, useEffect } from 'react';
@@ -32,20 +32,24 @@ export default function Navbar({ cartCount, wishlistCount, onOpenCart, onFilterC
     { label: 'BOTTOMS', value: 'bottoms' },
   ];
 
+  const toastStyle = { background: '#fff', border: '1px solid #e0e0e0', color: '#212529' };
+
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? 'bg-[#080808]/95 backdrop-blur-md border-b border-[#C9A84C]/20 py-3'
-            : 'bg-transparent py-5'
-        }`}
+        className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
+        style={{
+          background: scrolled ? 'rgba(245,245,245,0.97)' : 'transparent',
+          backdropFilter: scrolled ? 'blur(12px)' : 'none',
+          borderBottom: scrolled ? '1px solid #e0e0e0' : '1px solid transparent',
+          padding: scrolled ? '12px 0' : '20px 0',
+        }}
       >
         <div className="container flex items-center justify-between">
           {/* Logo */}
           <a
             href="#"
-            className="font-condensed font-black text-2xl tracking-[0.15em] text-[#F2EDE4] hover:text-[#C9A84C] transition-colors duration-300 uppercase"
+            className="font-condensed font-black text-2xl tracking-[0.15em] text-[#212529] hover:text-[#C9A84C] transition-colors duration-300 uppercase"
             onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
           >
             BLISSFUL
@@ -64,7 +68,7 @@ export default function Navbar({ cartCount, wishlistCount, onOpenCart, onFilterC
                 className={`nav-link text-sm ${
                   activeFilter === link.value
                     ? 'text-[#C9A84C]'
-                    : 'text-[#F2EDE4]/80'
+                    : 'text-[#212529]/70'
                 }`}
               >
                 {link.label}
@@ -76,10 +80,10 @@ export default function Navbar({ cartCount, wishlistCount, onOpenCart, onFilterC
           <div className="flex items-center gap-4">
             {/* Account */}
             <button
-              className="hidden md:flex text-[#F2EDE4]/70 hover:text-[#C9A84C] transition-colors duration-300 p-1"
+              className="hidden md:flex text-[#212529]/55 hover:text-[#212529] transition-colors duration-300 p-1"
               title="Account"
               onClick={() => {
-                toast('Account feature coming soon', { description: 'Sign in & order history launching with the next drop.', style: { background: '#0D0D0D', border: '1px solid rgba(201,168,76,0.2)', color: '#F2EDE4' } });
+                toast('Account feature coming soon', { description: 'Sign in & order history launching with the next drop.', style: toastStyle });
               }}
             >
               <User size={18} strokeWidth={1.5} />
@@ -87,7 +91,7 @@ export default function Navbar({ cartCount, wishlistCount, onOpenCart, onFilterC
 
             {/* Wishlist */}
             <button
-              className="hidden md:flex text-[#F2EDE4]/70 hover:text-[#C9A84C] transition-colors duration-300 p-1 relative"
+              className="hidden md:flex text-[#212529]/55 hover:text-[#212529] transition-colors duration-300 p-1 relative"
               title="Wishlist"
               onClick={() => {
                 const el = document.getElementById('products');
@@ -96,7 +100,7 @@ export default function Navbar({ cartCount, wishlistCount, onOpenCart, onFilterC
             >
               <Heart size={18} strokeWidth={1.5} />
               {wishlistCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#C9A84C] text-[#080808] text-[9px] font-bold flex items-center justify-center font-condensed">
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#C9A84C] text-[#212529] text-[9px] font-bold flex items-center justify-center font-condensed">
                   {wishlistCount}
                 </span>
               )}
@@ -104,10 +108,10 @@ export default function Navbar({ cartCount, wishlistCount, onOpenCart, onFilterC
 
             {/* Orders */}
             <button
-              className="hidden md:flex text-[#F2EDE4]/70 hover:text-[#C9A84C] transition-colors duration-300 p-1"
+              className="hidden md:flex text-[#212529]/55 hover:text-[#212529] transition-colors duration-300 p-1"
               title="Orders"
               onClick={() => {
-                toast('Orders coming soon', { description: 'Track your drops here.', style: { background: '#0D0D0D', border: '1px solid rgba(201,168,76,0.2)', color: '#F2EDE4' } });
+                toast('Orders coming soon', { description: 'Track your drops here.', style: toastStyle });
               }}
             >
               <Package size={18} strokeWidth={1.5} />
@@ -116,12 +120,12 @@ export default function Navbar({ cartCount, wishlistCount, onOpenCart, onFilterC
             {/* Cart Bag */}
             <button
               onClick={onOpenCart}
-              className="relative flex items-center gap-2 text-[#F2EDE4]/70 hover:text-[#C9A84C] transition-colors duration-300 p-1"
+              className="relative flex items-center gap-2 text-[#212529]/55 hover:text-[#212529] transition-colors duration-300 p-1"
               title="Bag"
             >
               <ShoppingBag size={18} strokeWidth={1.5} />
               {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#C9A84C] text-[#080808] text-[9px] font-bold flex items-center justify-center font-condensed">
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#212529] text-[#f5f5f5] text-[9px] font-bold flex items-center justify-center font-condensed">
                   {cartCount}
                 </span>
               )}
@@ -129,7 +133,7 @@ export default function Navbar({ cartCount, wishlistCount, onOpenCart, onFilterC
 
             {/* Mobile menu toggle */}
             <button
-              className="md:hidden text-[#F2EDE4]/70 hover:text-[#C9A84C] transition-colors duration-300 p-1"
+              className="md:hidden text-[#212529]/70 hover:text-[#212529] transition-colors duration-300 p-1"
               onClick={() => setMenuOpen(!menuOpen)}
             >
               {menuOpen ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}
@@ -146,18 +150,18 @@ export default function Navbar({ cartCount, wishlistCount, onOpenCart, onFilterC
       >
         {/* Backdrop */}
         <div
-          className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+          className="absolute inset-0 bg-[#212529]/30 backdrop-blur-sm"
           onClick={() => setMenuOpen(false)}
         />
         {/* Menu Panel */}
         <div
-          className={`absolute right-0 top-0 h-full w-72 bg-[#0D0D0D] border-l border-[#C9A84C]/20 flex flex-col transition-transform duration-500 ${
+          className={`absolute right-0 top-0 h-full w-72 bg-[#f5f5f5] border-l border-[#e0e0e0] flex flex-col transition-transform duration-500 ${
             menuOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
         >
-          <div className="flex items-center justify-between p-6 border-b border-[#C9A84C]/10">
-            <span className="font-condensed font-black text-xl tracking-widest text-[#F2EDE4]">MENU</span>
-            <button onClick={() => setMenuOpen(false)} className="text-[#F2EDE4]/60 hover:text-[#C9A84C]">
+          <div className="flex items-center justify-between p-6 border-b border-[#e8e8e8]">
+            <span className="font-condensed font-black text-xl tracking-widest text-[#212529]">MENU</span>
+            <button onClick={() => setMenuOpen(false)} className="text-[#212529]/50 hover:text-[#212529]">
               <X size={20} strokeWidth={1.5} />
             </button>
           </div>
@@ -175,37 +179,37 @@ export default function Navbar({ cartCount, wishlistCount, onOpenCart, onFilterC
                   }, 300);
                 }}
                 className={`nav-link text-left text-lg ${
-                  activeFilter === link.value ? 'text-[#C9A84C]' : 'text-[#F2EDE4]'
+                  activeFilter === link.value ? 'text-[#C9A84C]' : 'text-[#212529]'
                 }`}
               >
                 {link.label}
               </button>
             ))}
 
-            <div className="gold-divider my-2" />
+            <div className="h-px bg-[#e8e8e8] my-2" />
 
-            <button className="nav-link text-left text-base text-[#F2EDE4]/70 flex items-center gap-3">
+            <button className="nav-link text-left text-base text-[#212529]/60 flex items-center gap-3">
               <User size={16} strokeWidth={1.5} /> Account
             </button>
             <button
               onClick={() => { onOpenCart(); setMenuOpen(false); }}
-              className="nav-link text-left text-base text-[#F2EDE4]/70 flex items-center gap-3"
+              className="nav-link text-left text-base text-[#212529]/60 flex items-center gap-3"
             >
               <ShoppingBag size={16} strokeWidth={1.5} /> Bag {cartCount > 0 && `(${cartCount})`}
             </button>
-            <button className="nav-link text-left text-base text-[#F2EDE4]/70 flex items-center gap-3">
+            <button className="nav-link text-left text-base text-[#212529]/60 flex items-center gap-3">
               <Package size={16} strokeWidth={1.5} /> Orders
             </button>
-            <button className="nav-link text-left text-base text-[#F2EDE4]/70 flex items-center gap-3">
+            <button className="nav-link text-left text-base text-[#212529]/60 flex items-center gap-3">
               <Heart size={16} strokeWidth={1.5} /> Wishlist {wishlistCount > 0 && `(${wishlistCount})`}
             </button>
-            <button className="nav-link text-left text-base text-[#F2EDE4]/70 flex items-center gap-3">
+            <button className="nav-link text-left text-base text-[#212529]/60 flex items-center gap-3">
               <HelpCircle size={16} strokeWidth={1.5} /> Contact / Help
             </button>
           </div>
 
-          <div className="mt-auto p-6 border-t border-[#C9A84C]/10">
-            <p className="font-condensed text-[#C9A84C]/60 text-sm tracking-widest">Matthew 19:26</p>
+          <div className="mt-auto p-6 border-t border-[#e8e8e8]">
+            <p className="font-condensed text-[#C9A84C] text-sm tracking-widest">Matthew 19:26</p>
           </div>
         </div>
       </div>

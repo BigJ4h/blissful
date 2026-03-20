@@ -47,7 +47,7 @@ export default function MarqueeTicker({ variant = 'gold' }: MarqueeTickerProps) 
       className={`overflow-hidden py-3 border-y ${
         isGold
           ? 'bg-[#C9A84C] border-[#C9A84C]'
-          : 'bg-[#0D0D0D] border-[#1A1A1A]'
+          : 'bg-[#212529] border-[#212529]'
       }`}
     >
       <div className="marquee-track">
@@ -55,7 +55,7 @@ export default function MarqueeTicker({ variant = 'gold' }: MarqueeTickerProps) 
           <span
             key={i}
             className={`font-condensed font-bold text-xs tracking-[0.3em] uppercase mx-4 ${
-              isGold ? 'text-[#080808]' : 'text-[#F2EDE4]/20'
+              isGold ? 'text-[#212529]' : 'text-[#f5f5f5]/30'
             } ${item === '—' ? 'opacity-50' : ''}`}
           >
             {item}

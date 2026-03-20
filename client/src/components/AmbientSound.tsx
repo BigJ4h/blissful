@@ -73,7 +73,7 @@ export default function AmbientSound() {
       setPlaying(true);
       toast('Ambient mode activated', {
         description: 'Immersive soundscape enabled.',
-        style: { background: '#0D0D0D', border: '1px solid rgba(201,168,76,0.2)', color: '#F2EDE4' },
+        style: { background: '#fff', border: '1px solid rgba(201,168,76,0.4)', color: '#212529' },
       });
     }
   };
@@ -154,8 +154,8 @@ export default function AmbientSound() {
         onClick={toggleSound}
         className={`group flex items-center gap-2 px-3 py-2 border transition-all duration-300 ${
           playing
-            ? 'border-[#C9A84C]/60 bg-[#C9A84C]/10 text-[#C9A84C]'
-            : 'border-[#2A2A2A] bg-[#080808]/80 text-[#F2EDE4]/30 hover:border-[#C9A84C]/30 hover:text-[#C9A84C]/60'
+            ? 'border-[#C9A84C] bg-[#C9A84C]/10 text-[#C9A84C]'
+            : 'border-[#d0d0d0] bg-[#f5f5f5]/90 text-[#212529]/35 hover:border-[#212529]/40 hover:text-[#212529]/60'
         } backdrop-blur-sm`}
         title={playing ? 'Mute ambient' : 'Play ambient'}
       >

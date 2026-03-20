@@ -24,15 +24,15 @@ function Router() {
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider defaultTheme="dark">
+      <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster
             position="bottom-right"
             toastOptions={{
               style: {
-                background: '#0D0D0D',
-                border: '1px solid rgba(201, 168, 76, 0.2)',
-                color: '#F2EDE4',
+                background: '#ffffff',
+                border: '1px solid #e0e0e0',
+                color: '#212529',
                 fontFamily: "'DM Sans', sans-serif",
               },
             }}

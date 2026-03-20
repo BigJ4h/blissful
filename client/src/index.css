@@ -1,7 +1,7 @@
 /* ============================================================
-   BLISSFUL — Dark Void Minimalism Design System
-   Philosophy: Japanese Void × Streetwear Luxury
-   Colors: Matte black canvas, off-white text, gold micro-accents
+   BLISSFUL — Light Luxury Design System
+   Philosophy: Clean editorial × Streetwear Luxury
+   Colors: #f5f5f5 primary bg, #212529 accent/text, #C9A84C gold
    Typography: Space Grotesk (display) + Barlow Condensed (nav) + DM Sans (body)
    ============================================================ */
 
@@ -47,49 +47,49 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  
+
   /* Brand custom tokens */
   --color-gold: #C9A84C;
   --color-gold-light: #E8C96A;
-  --color-chrome: #A8A8A8;
-  --color-cream: #D4C5A9;
-  --color-void: #080808;
-  --color-off-white: #F2EDE4;
+  --color-chrome: #888888;
+  --color-brand-bg: #f5f5f5;
+  --color-brand-accent: #212529;
 }
 
 :root {
   --radius: 0.25rem;
-  --background: oklch(0.07 0.002 280);
-  --foreground: oklch(0.95 0.005 65);
-  --card: oklch(0.10 0.003 280);
-  --card-foreground: oklch(0.95 0.005 65);
-  --popover: oklch(0.10 0.003 280);
-  --popover-foreground: oklch(0.95 0.005 65);
-  --primary: oklch(0.72 0.12 75);
-  --primary-foreground: oklch(0.07 0.002 280);
-  --secondary: oklch(0.14 0.004 280);
-  --secondary-foreground: oklch(0.85 0.005 65);
-  --muted: oklch(0.14 0.004 280);
-  --muted-foreground: oklch(0.60 0.010 65);
-  --accent: oklch(0.14 0.004 280);
-  --accent-foreground: oklch(0.95 0.005 65);
+  /* Light palette: #f5f5f5 bg, #212529 text */
+  --background: oklch(0.965 0 0);           /* #f5f5f5 */
+  --foreground: oklch(0.18 0.008 264);      /* #212529 */
+  --card: oklch(0.985 0 0);                 /* #fafafa */
+  --card-foreground: oklch(0.18 0.008 264);
+  --popover: oklch(0.985 0 0);
+  --popover-foreground: oklch(0.18 0.008 264);
+  --primary: oklch(0.18 0.008 264);         /* #212529 */
+  --primary-foreground: oklch(0.965 0 0);   /* #f5f5f5 */
+  --secondary: oklch(0.93 0 0);             /* #ebebeb */
+  --secondary-foreground: oklch(0.18 0.008 264);
+  --muted: oklch(0.93 0 0);
+  --muted-foreground: oklch(0.45 0.008 264);
+  --accent: oklch(0.93 0 0);
+  --accent-foreground: oklch(0.18 0.008 264);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.20 0.004 280);
-  --input: oklch(0.16 0.004 280);
-  --ring: oklch(0.72 0.12 75);
+  --border: oklch(0.88 0 0);               /* #e0e0e0 */
+  --input: oklch(0.93 0 0);
+  --ring: oklch(0.72 0.12 75);             /* gold ring */
   --chart-1: oklch(0.72 0.12 75);
   --chart-2: oklch(0.60 0.10 75);
   --chart-3: oklch(0.50 0.08 75);
   --chart-4: oklch(0.40 0.06 75);
   --chart-5: oklch(0.30 0.04 75);
-  --sidebar: oklch(0.10 0.003 280);
-  --sidebar-foreground: oklch(0.95 0.005 65);
-  --sidebar-primary: oklch(0.72 0.12 75);
-  --sidebar-primary-foreground: oklch(0.07 0.002 280);
-  --sidebar-accent: oklch(0.14 0.004 280);
-  --sidebar-accent-foreground: oklch(0.95 0.005 65);
-  --sidebar-border: oklch(0.20 0.004 280);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.18 0.008 264);
+  --sidebar-primary: oklch(0.18 0.008 264);
+  --sidebar-primary-foreground: oklch(0.965 0 0);
+  --sidebar-accent: oklch(0.93 0 0);
+  --sidebar-accent-foreground: oklch(0.18 0.008 264);
+  --sidebar-border: oklch(0.88 0 0);
   --sidebar-ring: oklch(0.72 0.12 75);
 }
 
@@ -98,25 +98,26 @@
     @apply border-border outline-ring/50;
     box-sizing: border-box;
   }
-  
+
   html {
     scroll-behavior: smooth;
     overflow-x: hidden;
   }
-  
+
   body {
     @apply bg-background text-foreground;
     font-family: 'DM Sans', sans-serif;
     overflow-x: hidden;
     cursor: auto;
+    background-color: #f5f5f5;
   }
-  
+
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
     letter-spacing: -0.02em;
   }
-  
+
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
   [type="button"]:not(:disabled),
@@ -158,57 +159,49 @@
       max-width: 1440px;
     }
   }
-  
+
   /* Brand typography classes */
   .font-display {
     font-family: 'Space Grotesk', sans-serif;
   }
-  
+
   .font-condensed {
     font-family: 'Barlow Condensed', sans-serif;
   }
-  
+
   .font-body {
     font-family: 'DM Sans', sans-serif;
   }
-  
+
   /* Gold accent text */
   .text-gold {
     color: #C9A84C;
   }
-  
-  .text-cream {
-    color: #D4C5A9;
-  }
-  
-  .text-off-white {
-    color: #F2EDE4;
-  }
-  
+
   /* Gold border */
   .border-gold {
     border-color: #C9A84C;
   }
-  
+
   /* Thin gold line divider */
   .gold-divider {
     height: 1px;
     background: linear-gradient(90deg, transparent, #C9A84C 30%, #C9A84C 70%, transparent);
     width: 100%;
   }
-  
+
   /* Product card — premium minimal */
   .product-card {
     transition: box-shadow 0.4s ease;
   }
-  
+
   /* Liquid button effect */
   .btn-liquid {
     position: relative;
     overflow: hidden;
     transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
   }
-  
+
   .btn-liquid::before {
     content: '';
     position: absolute;
@@ -216,41 +209,41 @@
     left: 50%;
     width: 0;
     height: 0;
-    background: rgba(201, 168, 76, 0.15);
+    background: rgba(33, 37, 41, 0.08);
     border-radius: 50%;
     transform: translate(-50%, -50%);
     transition: width 0.6s ease, height 0.6s ease;
   }
-  
+
   .btn-liquid:hover::before {
     width: 300px;
     height: 300px;
   }
-  
+
   /* Scroll reveal animation — slow, premium */
   .reveal {
     opacity: 0;
     transform: translateY(28px);
     transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  
+
   .reveal.visible {
     opacity: 1;
     transform: translateY(0);
   }
-  
+
   /* Marquee animation */
   @keyframes marquee {
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
   }
-  
+
   .marquee-track {
     animation: marquee 25s linear infinite;
     display: flex;
     white-space: nowrap;
   }
-  
+
   /* Staggered reveal for product grid */
   .product-stagger-1 { transition-delay: 0ms !important; }
   .product-stagger-2 { transition-delay: 80ms !important; }
@@ -258,59 +251,59 @@
   .product-stagger-4 { transition-delay: 240ms !important; }
   .product-stagger-5 { transition-delay: 320ms !important; }
   .product-stagger-6 { transition-delay: 400ms !important; }
-  
+
   /* Custom scrollbar */
   ::-webkit-scrollbar {
     width: 3px;
   }
-  
+
   ::-webkit-scrollbar-track {
-    background: #080808;
+    background: #f5f5f5;
   }
-  
+
   ::-webkit-scrollbar-thumb {
     background: #C9A84C;
     border-radius: 2px;
   }
-  
+
   /* Cart drawer */
   .cart-drawer {
     transform: translateX(100%);
     transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
   }
-  
+
   .cart-drawer.open {
     transform: translateX(0);
   }
-  
-  /* Size selector */
+
+  /* Size selector — updated for light theme */
   .size-btn {
     transition: all 0.2s ease;
-    border: 1px solid rgba(255,255,255,0.2);
+    border: 1px solid rgba(33, 37, 41, 0.2);
     background: transparent;
-    color: #F2EDE4;
+    color: #212529;
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 600;
     letter-spacing: 0.05em;
   }
-  
+
   .size-btn:hover {
     border-color: #C9A84C;
     color: #C9A84C;
   }
-  
+
   .size-btn.selected {
-    border-color: #C9A84C;
-    background: #C9A84C;
-    color: #080808;
+    border-color: #212529;
+    background: #212529;
+    color: #f5f5f5;
   }
-  
+
   .size-btn.sold-out {
     opacity: 0.3;
     text-decoration: line-through;
     cursor: not-allowed;
   }
-  
+
   /* Noise texture overlay */
   .noise-overlay::after {
     content: '';
@@ -320,29 +313,24 @@
     width: 100%;
     height: 100%;
     pointer-events: none;
-    opacity: 0.03;
+    opacity: 0.025;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
     z-index: 9999;
   }
-  
-  /* Glow effect */
-  .glow-gold {
-    box-shadow: 0 0 20px rgba(201, 168, 76, 0.3);
-  }
-  
+
   /* Image zoom on hover */
   .img-zoom {
     overflow: hidden;
   }
-  
+
   .img-zoom img {
     transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
   }
-  
+
   .img-zoom:hover img {
     transform: scale(1.08);
   }
-  
+
   /* Fade in animation */
   @keyframes fadeInUp {
     from {
@@ -354,42 +342,42 @@
       transform: translateY(0);
     }
   }
-  
+
   @keyframes fadeIn {
     from { opacity: 0; }
     to { opacity: 1; }
   }
-  
+
   @keyframes slideInRight {
     from { transform: translateX(100%); }
     to { transform: translateX(0); }
   }
-  
+
   @keyframes float {
     0%, 100% { transform: translateY(0px); }
     50% { transform: translateY(-6px); }
   }
-  
+
   @keyframes pulse-gold {
     0%, 100% { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.4); }
     50% { box-shadow: 0 0 0 8px rgba(201, 168, 76, 0); }
   }
-  
+
   .animate-float {
     animation: float 4s ease-in-out infinite;
   }
-  
+
   .animate-pulse-gold {
     animation: pulse-gold 2s ease-in-out infinite;
   }
-  
+
   /* Countdown timer */
   .countdown-digit {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
     font-variant-numeric: tabular-nums;
   }
-  
+
   /* Nav link hover */
   .nav-link {
     position: relative;
@@ -399,7 +387,7 @@
     text-transform: uppercase;
     transition: color 0.3s ease;
   }
-  
+
   .nav-link::after {
     content: '';
     position: absolute;
@@ -407,18 +395,18 @@
     left: 0;
     width: 0;
     height: 1px;
-    background: #C9A84C;
+    background: #212529;
     transition: width 0.3s ease;
   }
-  
+
   .nav-link:hover::after {
     width: 100%;
   }
-  
+
   .nav-link:hover {
-    color: #C9A84C;
+    color: #212529;
   }
-  
+
   /* Page transition */
   .page-enter {
     animation: fadeIn 0.6s ease forwards;
