@@ -169,12 +169,7 @@ export default function AmbientSound() {
         </span>
       </button>
 
-      {/* Easter egg hint (subtle) */}
-      {!easterEggFound && (
-        <p className="font-condensed text-[#F2EDE4]/8 text-[8px] tracking-[0.1em] select-none">
-          ↑↑↓↓←→←→BA
-        </p>
-      )}
+
     </div>
   );
 }

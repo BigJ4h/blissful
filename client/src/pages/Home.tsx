@@ -13,7 +13,6 @@ import CartDrawer, { CartItem } from '../components/CartDrawer';
 import CountdownTimer from '../components/CountdownTimer';
 import MarqueeTicker from '../components/MarqueeTicker';
 import Footer from '../components/Footer';
-import CustomCursor from '../components/CustomCursor';
 import AmbientSound from '../components/AmbientSound';
 import { products, getProductsByCategory } from '../lib/products';
 import type { Product } from '../lib/products';
@@ -114,9 +113,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-[#080808] noise-overlay page-enter">
-      {/* Custom cursor */}
-      <CustomCursor />
-
       {/* Navbar */}
       <Navbar
         cartCount={cartCount}
@@ -140,9 +136,9 @@ export default function Home() {
             <div className="reveal relative">
               <div className="aspect-[4/5] overflow-hidden bg-[#0A0A0A] relative">
                 <img
-                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663459776877/eUWUzvNfqA9otG44WJEivs/blissful_jeans_hero-7vBgaHVvFR2xG7KmFsERW3.webp"
-                  alt="Peekaboo Jeans"
-                  className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663459776877/eUWUzvNfqA9otG44WJEivs/blissful_peekaboo_jeans_main-Gg4RL6M3Xvj2BQH93m7xPR.webp"
+                  alt="Peekaboo Jeans — SS26"
+                  className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
                 />
                 <div className="absolute top-4 left-4 bg-[#C9A84C] text-[#080808] font-condensed font-bold text-[10px] tracking-[0.15em] px-3 py-1.5 uppercase">
                   New Drop
@@ -162,14 +158,20 @@ export default function Home() {
               </h2>
               <p className="font-condensed text-[#D4C5A9]/50 text-2xl font-bold mb-6">$50</p>
               <p className="font-body text-[#D4C5A9]/50 text-sm leading-relaxed mb-8 max-w-sm">
-                Wide-leg silhouette with signature Blissful patch detail. Premium heavyweight denim. Available in five colorways.
+                Wide-leg silhouette with signature Blissful patch detail. 14oz Japanese selvedge denim. Natural wrinkle behavior, authentic stitching. Available in four colorways.
               </p>
               <div className="flex gap-3 mb-8">
-                {['#8B6914', '#8899CC', '#7A9B6A', '#6B7280', '#D4C5A9'].map((hex, i) => (
+                {[
+                  { name: 'Raw Indigo', hex: '#2B3A6B' },
+                  { name: 'Caramel', hex: '#8B6914' },
+                  { name: 'Onyx', hex: '#1A1A1A' },
+                  { name: 'Cream', hex: '#D4C5A9' },
+                ].map((c) => (
                   <div
-                    key={i}
-                    className="w-5 h-5 rounded-full border border-[#2A2A2A] hover:scale-125 transition-transform duration-200"
-                    style={{ background: hex }}
+                    key={c.name}
+                    className="w-4 h-4 rounded-full border border-[#2A2A2A] hover:scale-110 transition-transform duration-200"
+                    style={{ background: c.hex }}
+                    title={c.name}
                   />
                 ))}
               </div>
